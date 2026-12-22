@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif-editorial: "Cormorant Garamond", "Noto Serif Bengali", Georgia, serif;
+  --font-sans-body: "Plus Jakarta Sans", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+  --font-mono-data: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans-body);
+    background-color: #fbf9f5;
+    color: #1c1917;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-editorial {
+    font-family: var(--font-serif-editorial);
+  }
+
+  .font-data {
+    font-family: var(--font-mono-data);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

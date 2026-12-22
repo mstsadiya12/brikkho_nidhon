@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="bn" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#14532D" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314532D'/%3E%3Cpath d='M16 5l-7 11h4l-3 6h12l-3-6h4L16 5zm-1.5 17v5h3v-5h-3z' fill='%23FBF9F5'/%3E%3C/svg%3E"
+    />
+    <title>বৃক্ষনিধন · BrikhoNidon — অরণ্য রক্ষা ও পরিবেশ সমীক্ষা</title>
+    <meta
+      name="description"
+      content="An interactive bilingual editorial archive, ecological impact calculator, and citizen reforestation pledge platform addressing deforestation (বৃক্ষ নিধন)."
+    />
+    <meta property="og:title" content="বৃক্ষনিধন · BrikhoNidon — অরণ্য রক্ষা ও পরিবেশ সমীক্ষা" />
+    <meta
+      property="og:description"
+      content="Explore causes of deforestation, simulate ecological loss from tree cutting, and take an actionable reforestation pledge."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#FBF9F5] text-[#1C1917] antialiased selection:bg-[#14532D] selection:text-[#FBF9F5]">
+    <div id="root"></div>
+    <noscript>
+      <div style="max-width:640px;margin:48px auto;padding:24px;font-family:sans-serif;line-height:1.6;color:#1C1917;border:1px solid #D6CEBE;background:#F4F0E8;">
+        <h1 style="margin:0 0 8px;">বৃক্ষনিধন · BrikhoNidon</h1>
+        <p style="margin:0;">Please enable JavaScript in your browser to view this interactive website.</p>
+      </div>
+    </noscript>
+    <script type="module" src="./src/main.tsx"></script>
+    <script>
+      if (window.location.protocol === 'file:') {
+        var root = document.getElementById('root');
+        if (root) {
+          root.innerHTML =
+            '<div style="max-width:640px;margin:64px auto;padding:28px;font-family:sans-serif;line-height:1.65;color:#1C1917;border:1px solid #D6CEBE;background:#F4F0E8;">' +
+            '<h1 style="margin:0 0 12px;font-size:24px;color:#14532D;">বৃক্ষনিধন · BrikhoNidon</h1>' +
+            '<p style="margin:0 0 12px;">Browsers block ES modules when an HTML app is opened directly via <code>file://</code>. Please open it through a local server or your live GitHub Pages link.</p>' +
+            '<p style="margin:0 0 8px;"><strong>To view locally:</strong> run <code>npm install && npm run build && npm run preview</code> and open the local server URL.</p>' +
+            '<p style="margin:0;"><strong>On GitHub Pages:</strong> enable Settings → Pages → Source: <em>GitHub Actions</em> so the site builds and deploys automatically.</p>' +
+            '</div>';
+        }
+      }
+    </script>
+  </body>
+</html>

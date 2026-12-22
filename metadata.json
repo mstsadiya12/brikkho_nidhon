@@ -1,0 +1,6 @@
+{
+  "name": "BrikhoNidon — Deforestation Awareness & Reforestation",
+  "description": "An interactive bilingual editorial archive, ecological impact calculator, and citizen reforestation pledge platform addressing tree cutting (বৃক্ষ নিধন) and forest conservation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
