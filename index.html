@@ -36,20 +36,38 @@
         <p style="margin:0;">Please enable JavaScript in your browser to view this interactive website.</p>
       </div>
     </noscript>
-    <script type="module" src="./src/main.tsx"></script>
     <script>
-      if (window.location.protocol === 'file:') {
-        var root = document.getElementById('root');
-        if (root) {
+      (function () {
+        function showFallback(reason) {
+          if (window.__BRIKHONIDON_MOUNTED__) return;
+          var root = document.getElementById('root');
+          if (!root || root.childNodes.length > 0) return;
           root.innerHTML =
-            '<div style="max-width:640px;margin:64px auto;padding:28px;font-family:sans-serif;line-height:1.65;color:#1C1917;border:1px solid #D6CEBE;background:#F4F0E8;">' +
-            '<h1 style="margin:0 0 12px;font-size:24px;color:#14532D;">বৃক্ষনিধন · BrikhoNidon</h1>' +
-            '<p style="margin:0 0 12px;">Browsers block ES modules when an HTML app is opened directly via <code>file://</code>. Please open it through a local server or your live GitHub Pages link.</p>' +
-            '<p style="margin:0 0 8px;"><strong>To view locally:</strong> run <code>npm install && npm run build && npm run preview</code> and open the local server URL.</p>' +
-            '<p style="margin:0;"><strong>On GitHub Pages:</strong> enable Settings → Pages → Source: <em>GitHub Actions</em> so the site builds and deploys automatically.</p>' +
+            '<div style="max-width:680px;margin:64px auto;padding:28px;font-family:system-ui,sans-serif;line-height:1.65;color:#1C1917;border:1px solid #D6CEBE;background:#F4F0E8;">' +
+            '<h1 style="margin:0 0 10px;font-size:24px;color:#14532D;">বৃক্ষনিধন · BrikhoNidon</h1>' +
+            '<p style="margin:0 0 12px;">' + reason + '</p>' +
+            '<p style="margin:0 0 8px;"><strong>GitHub Pages:</strong> Set <em>Settings → Pages → Source</em> to <strong>GitHub Actions</strong> (recommended) or <strong>Deploy from branch: main /docs</strong>.</p>' +
+            '<p style="margin:0;"><strong>Local browser:</strong> Run <code>npm install && npm run build && npm run preview</code> and open the printed local URL.</p>' +
             '</div>';
         }
-      }
+        window.__SHOW_FALLBACK__ = showFallback;
+        window.addEventListener('error', function (e) {
+          if (!window.__BRIKHONIDON_MOUNTED__) {
+            var msg = e && e.message ? e.message : 'The application script could not load.';
+            showFallback('Could not start the app directly from this HTML file (' + msg + ').');
+          }
+        });
+        if (window.location.protocol === 'file:') {
+          showFallback('Browsers block ES modules when opened directly via <code>file://</code>.');
+        } else {
+          window.setTimeout(function () {
+            if (!window.__BRIKHONIDON_MOUNTED__) {
+              showFallback('The unbuilt source <code>index.html</code> cannot run TypeScript (<code>/src/main.tsx</code>) directly in the browser without Vite.');
+            }
+          }, 2500);
+        }
+      })();
     </script>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
